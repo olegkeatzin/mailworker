@@ -219,7 +219,7 @@ python main.py                      # рабочий запуск
 | `transport` | `auto` (UNC на Windows, smbclient на Linux), `smb`, `unc` |
 | `server`, `share` | SMB-сервер и шара |
 | `username`, `password`, `domain` | учётные данные SMB |
-| `smbclient`, `timeout` | команда smbclient (только для `transport = smb`) и таймаут, секунды |
+| `smbclient`, `port`, `timeout` | команда smbclient (только для `transport = smb`), порт SMB и таймаут, секунды |
 | `files_root` | корень на шаре, по умолчанию `FILES` |
 | | **UNC**: запись по `\\server\share\FILES\...` под учётной записью службы, без smbclient |
 | `scanned_table`, `scanned_generator` | `SCANNED` и `ID_SCANNED` |
@@ -430,7 +430,7 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-291 тест: настройки, разбор писем и вложений (PDF/DOCX/XLSX/картинки/вложенные
+293 теста: настройки, разбор писем и вложений (PDF/DOCX/XLSX/картинки/вложенные
 `.eml`), промпт и разбор ответа модели, поля журнала и обрезка по длинам колонок,
 `INSERT` с `KORRESPID`/`THEMA` и HTTP-эндпоинт, справочники и политики, дедупликация,
 конвейер, проход по ящику, IMAP/POP3 (включая окно `since_days`), командная строка.

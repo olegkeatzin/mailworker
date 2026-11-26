@@ -54,6 +54,8 @@ username = sfs@asup.local
 password =
 domain =
 smbclient = smbclient
+; Для UNC-режима порт не используется (нужен 445).
+port = 445
 timeout = 120
 enabled = true
 files_root = FILES

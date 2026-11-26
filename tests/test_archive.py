@@ -243,3 +243,22 @@ def test_build_archive_transport():
 
     assert isinstance(build_archive(ArchiveConfig(transport="unc")), UncArchive)
     assert isinstance(build_archive(ArchiveConfig(transport="smb")), SmbArchive)
+
+def test_smb_upload_uses_configured_port(monkeypatch, workdir: Path):
+    monkeypatch.setattr(archive_module.tempfile, "tempdir", str(workdir))
+    captured = {}
+
+    def run(command, **kwargs):
+        captured["command"] = command
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    monkeypatch.setattr("processor.archive.subprocess.run", run)
+    from dataclasses import replace
+
+    cfg = make_cfg(workdir)
+    archive = SmbArchive(replace(cfg.archive, port=4450))
+
+    archive.check()
+
+    assert "-p" in captured["command"]
+    assert "4450" in captured["command"]

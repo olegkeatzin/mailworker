@@ -49,7 +49,8 @@ class SmbArchive:
         self.cfg = cfg
 
     def describe(self) -> str:
-        return "//" + self.cfg.server + "/" + self.cfg.share
+        suffix = "" if self.cfg.port == 445 else ":" + str(self.cfg.port)
+        return "//" + self.cfg.server + "/" + self.cfg.share + suffix
 
     def check(self) -> str:
         self._run(["ls"])
@@ -160,6 +161,8 @@ class SmbArchive:
         if not parts:
             raise ArchiveError("[archive] smbclient: пустая команда")
         parts.append("//" + self.cfg.server + "/" + self.cfg.share)
+        if self.cfg.port != 445:
+            parts.extend(["-p", str(self.cfg.port)])
         parts.extend(["-A", str(auth_path)])
         if not self.cfg.password:
             parts.append("-N")

@@ -205,6 +205,8 @@ class ArchiveConfig:
     domain: str = ""
     #: Команда smbclient: имя из PATH или полный путь; можно с аргументами.
     smbclient: str = "smbclient"
+    #: Порт SMB; 445 — обычный, другой нужен для тестового стенда/проброса.
+    port: int = 445
     timeout: int = 120
     enabled: bool = True
     #: Корень на шаре и таблица/генератор журнала сканов.
@@ -491,6 +493,7 @@ def _read_archive(r: "_Reader") -> ArchiveConfig:
         password=r.text("archive", "password"),
         domain=r.text("archive", "domain"),
         smbclient=r.text("archive", "smbclient", "smbclient") or "smbclient",
+        port=r.integer("archive", "port", 445, minimum=1, maximum=65535),
         timeout=r.integer("archive", "timeout", 120, minimum=5, maximum=3600),
         enabled=r.boolean("archive", "enabled", True),
         files_root=(r.text("archive", "files_root", "FILES") or "FILES").strip("/\\"),

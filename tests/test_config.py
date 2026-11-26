@@ -371,3 +371,8 @@ def test_archive_transport_unc(workdir):
     path = make_config(workdir, {"archive": {"transport": "unc"}})
     cfg = AppConfig.load(path)
     assert cfg.archive.transport == "unc"
+
+def test_archive_port(workdir):
+    path = make_config(workdir, {"archive": {"port": "4450"}})
+    cfg = AppConfig.load(path)
+    assert cfg.archive.port == 4450
